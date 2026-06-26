@@ -1,0 +1,48 @@
+{
+    "name": "AutoQAFixtureControls",
+    "maps": [
+        {
+            "name": "Runner",
+            "id": "f12be23c-58bb-47b0-a86e-4142b845c001",
+            "actions": [
+                {"name": "Move", "type": "Value", "id": "f12be23c-58bb-47b0-a86e-4142b845c101", "expectedControlType": "Vector2", "processors": "", "interactions": "", "initialStateCheck": true},
+                {"name": "Jump", "type": "Button", "id": "f12be23c-58bb-47b0-a86e-4142b845c102", "expectedControlType": "Button", "processors": "", "interactions": "Press", "initialStateCheck": false},
+                {"name": "Slide", "type": "Button", "id": "f12be23c-58bb-47b0-a86e-4142b845c103", "expectedControlType": "Button", "processors": "", "interactions": "Press", "initialStateCheck": false},
+                {"name": "Use", "type": "Button", "id": "f12be23c-58bb-47b0-a86e-4142b845c104", "expectedControlType": "Button", "processors": "", "interactions": "Press", "initialStateCheck": false}
+            ],
+            "bindings": [
+                {"name": "Keyboard", "id": "f12be23c-58bb-47b0-a86e-4142b845c201", "path": "2DVector", "interactions": "", "processors": "", "groups": "Keyboard", "action": "Move", "isComposite": true, "isPartOfComposite": false},
+                {"name": "up", "id": "f12be23c-58bb-47b0-a86e-4142b845c202", "path": "<Keyboard>/upArrow", "action": "Move", "isComposite": false, "isPartOfComposite": true},
+                {"name": "down", "id": "f12be23c-58bb-47b0-a86e-4142b845c203", "path": "<Keyboard>/downArrow", "action": "Move", "isComposite": false, "isPartOfComposite": true},
+                {"name": "left", "id": "f12be23c-58bb-47b0-a86e-4142b845c204", "path": "<Keyboard>/leftArrow", "action": "Move", "isComposite": false, "isPartOfComposite": true},
+                {"name": "right", "id": "f12be23c-58bb-47b0-a86e-4142b845c205", "path": "<Keyboard>/rightArrow", "action": "Move", "isComposite": false, "isPartOfComposite": true},
+                {"name": "", "id": "f12be23c-58bb-47b0-a86e-4142b845c206", "path": "<Gamepad>/leftStick", "action": "Move", "groups": "Gamepad", "isComposite": false, "isPartOfComposite": false},
+                {"name": "", "id": "f12be23c-58bb-47b0-a86e-4142b845c207", "path": "<Keyboard>/space", "action": "Jump", "groups": "Keyboard", "isComposite": false, "isPartOfComposite": false},
+                {"name": "", "id": "f12be23c-58bb-47b0-a86e-4142b845c208", "path": "<Keyboard>/downArrow", "action": "Slide", "groups": "Keyboard", "isComposite": false, "isPartOfComposite": false},
+                {"name": "", "id": "f12be23c-58bb-47b0-a86e-4142b845c209", "path": "<Keyboard>/e", "action": "Use", "groups": "Keyboard", "isComposite": false, "isPartOfComposite": false}
+            ]
+        },
+        {
+            "name": "UI",
+            "id": "f12be23c-58bb-47b0-a86e-4142b845d001",
+            "actions": [
+                {"name": "Navigate", "type": "PassThrough", "id": "f12be23c-58bb-47b0-a86e-4142b845d101", "expectedControlType": "Vector2"},
+                {"name": "Submit", "type": "Button", "id": "f12be23c-58bb-47b0-a86e-4142b845d102", "expectedControlType": "Button"},
+                {"name": "Cancel", "type": "Button", "id": "f12be23c-58bb-47b0-a86e-4142b845d103", "expectedControlType": "Button"}
+            ],
+            "bindings": [
+                {"name": "Keyboard", "id": "f12be23c-58bb-47b0-a86e-4142b845d201", "path": "2DVector", "groups": "Keyboard", "action": "Navigate", "isComposite": true, "isPartOfComposite": false},
+                {"name": "up", "id": "f12be23c-58bb-47b0-a86e-4142b845d202", "path": "<Keyboard>/upArrow", "action": "Navigate", "isComposite": false, "isPartOfComposite": true},
+                {"name": "down", "id": "f12be23c-58bb-47b0-a86e-4142b845d203", "path": "<Keyboard>/downArrow", "action": "Navigate", "isComposite": false, "isPartOfComposite": true},
+                {"name": "left", "id": "f12be23c-58bb-47b0-a86e-4142b845d204", "path": "<Keyboard>/leftArrow", "action": "Navigate", "isComposite": false, "isPartOfComposite": true},
+                {"name": "right", "id": "f12be23c-58bb-47b0-a86e-4142b845d205", "path": "<Keyboard>/rightArrow", "action": "Navigate", "isComposite": false, "isPartOfComposite": true},
+                {"name": "", "id": "f12be23c-58bb-47b0-a86e-4142b845d206", "path": "<Keyboard>/enter", "action": "Submit", "groups": "Keyboard", "isComposite": false, "isPartOfComposite": false},
+                {"name": "", "id": "f12be23c-58bb-47b0-a86e-4142b845d207", "path": "<Keyboard>/escape", "action": "Cancel", "groups": "Keyboard", "isComposite": false, "isPartOfComposite": false}
+            ]
+        }
+    ],
+    "controlSchemes": [
+        {"name": "Keyboard", "bindingGroup": "Keyboard", "devices": [{"devicePath": "<Keyboard>", "isOptional": false, "isOR": false}]},
+        {"name": "Gamepad", "bindingGroup": "Gamepad", "devices": [{"devicePath": "<Gamepad>", "isOptional": true, "isOR": false}]}
+    ]
+}

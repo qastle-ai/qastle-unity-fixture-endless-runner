@@ -1,6 +1,7 @@
 ﻿using UnityEngine;
 using System.Collections.Generic;
 using UnityEngine.AddressableAssets;
+using UnityEngine.InputSystem;
 
 /// <summary>
 /// Handle everything related to controlling the character. Interact with both the Character (visual, animation) and CharacterCollider
@@ -181,19 +182,21 @@ public class CharacterInputController : MonoBehaviour
         // Use key input in editor or standalone
         // disabled if it's tutorial and not thecurrent right tutorial level (see func TutorialMoveCheck)
 
-        if (Input.GetKeyDown(KeyCode.LeftArrow) && TutorialMoveCheck(0))
+        Keyboard keyboard = Keyboard.current;
+
+        if (keyboard != null && keyboard.leftArrowKey.wasPressedThisFrame && TutorialMoveCheck(0))
         {
             ChangeLane(-1);
         }
-        else if(Input.GetKeyDown(KeyCode.RightArrow) && TutorialMoveCheck(0))
+        else if(keyboard != null && keyboard.rightArrowKey.wasPressedThisFrame && TutorialMoveCheck(0))
         {
             ChangeLane(1);
         }
-        else if(Input.GetKeyDown(KeyCode.UpArrow) && TutorialMoveCheck(1))
+        else if(keyboard != null && keyboard.upArrowKey.wasPressedThisFrame && TutorialMoveCheck(1))
         {
             Jump();
         }
-		else if (Input.GetKeyDown(KeyCode.DownArrow) && TutorialMoveCheck(2))
+		else if (keyboard != null && keyboard.downArrowKey.wasPressedThisFrame && TutorialMoveCheck(2))
 		{
 			if(!m_Sliding)
 				Slide();

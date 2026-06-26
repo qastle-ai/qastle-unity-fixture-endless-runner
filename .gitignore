@@ -6,6 +6,9 @@
 /[Ll]ogs/
 /ServerData/
 /AssetBundles/
+/[Aa]rtifacts/
+/Assets/Scenes/Start.meta
+/Assets/Scenes/Start/
 /Assets/AssetStoreTools*
 /[Uu]serSettings/
 

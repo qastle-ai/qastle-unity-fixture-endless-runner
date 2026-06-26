@@ -1,0 +1,83 @@
+schemaVersion: autoqa.fixture-bugs.v1
+fixtureRepository: qastle-ai/qastle-unity-fixture-endless-runner
+baselineRef: master
+maturity: official-sample-smoke
+seededBugs:
+  - id: BUG-ENDLESS-INPUT-001
+    status: seeded-metadata
+    seededRef: seed/BUG-ENDLESS-INPUT-001
+    seededCommit: pending
+    type: input-action-mapping
+    scene: Main
+    trigger:
+      goal: switch_lane
+      inputSequence: replay/BUG-ENDLESS-INPUT-001/input-sequence.json
+      expectedSignal: lane_change_input_ignored
+    expectedFailure:
+      anomalySignal: runner_stays_in_same_lane
+      inputAction: Move
+    fixPr:
+      enabled: true
+      expectedStatus: ready_pr_created
+      allowedFiles:
+        - Assets/Input/AutoQAFixtureControls.inputactions
+        - Assets/Scripts/Characters/CharacterInputController.cs
+      disallowedPaths:
+        - ProjectSettings/
+        - Packages/
+        - Assets/**/*.png
+      validationCommands:
+        - unity-batchmode-compile
+        - autoqa-replay-stage1
+  - id: BUG-ENDLESS-FLOW-002
+    status: seeded-metadata
+    seededRef: seed/BUG-ENDLESS-FLOW-002
+    seededCommit: pending
+    type: flow-reachability
+    scene: Main
+    trigger:
+      goal: jump_obstacle
+      inputSequence: replay/BUG-ENDLESS-FLOW-002/input-sequence.json
+      expectedSignal: jump_timing_missed
+    expectedFailure:
+      anomalySignal: runner_hits_low_obstacle
+      notes: Runner cannot clear an early obstacle when jump intent is delayed.
+    fixPr:
+      enabled: true
+      expectedStatus: ready_pr_created
+      allowedFiles:
+        - Assets/Scripts/Characters/CharacterInputController.cs
+        - Assets/Scripts/Tracks/TrackManager.cs
+      disallowedPaths:
+        - ProjectSettings/
+        - Packages/
+        - Assets/**/*.png
+      validationCommands:
+        - unity-batchmode-compile
+        - autoqa-replay-stage1
+  - id: BUG-ENDLESS-UI-003
+    status: seeded-metadata
+    seededRef: seed/BUG-ENDLESS-UI-003
+    seededCommit: pending
+    type: ui-interaction
+    scene: Start
+    trigger:
+      goal: start_run
+      inputSequence: replay/BUG-ENDLESS-UI-003/input-sequence.json
+      expectedSignal: start_button_not_reachable
+    expectedFailure:
+      anomalySignal: ui_interaction_dead_end
+      uiLabel: Start
+    fixPr:
+      enabled: true
+      expectedStatus: ready_pr_created
+      allowedFiles:
+        - Assets/Scenes/Start.unity
+        - Assets/Scripts/UI/StartButton.cs
+      disallowedPaths:
+        - ProjectSettings/
+        - Packages/
+        - Assets/**/*.png
+      validationCommands:
+        - unity-batchmode-compile
+        - autoqa-replay-stage1
