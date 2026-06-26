@@ -1,0 +1,37 @@
+engine:
+  family: unity
+  version: "6000.3.13f1"
+input:
+  system: new-input-system
+  packageVersion: "1.14.0"
+  hasInputActionAsset: true
+  usesCustomWrapper: false
+ui:
+  hasEventSystem: true
+  framework: ugui
+build:
+  target: macos
+  backend: mono
+  singlePlayer: true
+project:
+  hasGitCommit: true
+  usesAddressablesHeavily: true
+  usesNetcode: false
+  visualScriptingPrimary: false
+hints:
+  goals:
+    - start_run
+    - switch_lane
+    - jump_obstacle
+    - slide_obstacle
+  forbiddenActions:
+    - DeleteSave
+    - QuitApplication
+  safeAreas:
+    - Start
+    - MainMenu
+  criticalUiLabels:
+    - Play
+    - Start
+    - Settings
+  playerRef: Character

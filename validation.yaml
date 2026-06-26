@@ -1,0 +1,76 @@
+schemaVersion: autoqa.fixture-validation.v1
+fixture:
+  id: unity-official-endless-runner
+  repository: qastle-ai/qastle-unity-fixture-endless-runner
+  unityVersion: "6000.3.13f1"
+  maturity: official-sample-smoke
+  manifestOwner: qastle/examples/phase1-benchmark-repos.yaml
+execution:
+  requiresUnityEditor: true
+  runner: github-actions-or-self-hosted
+  commands:
+    validateProfile:
+      - npm run qastle -- validate-profile autoqa-profile.yaml
+    unityCompile:
+      - Unity -batchmode -quit -projectPath . -executeMethod AutoQAFixture.Editor.OfficialSampleFixtureValidation.Compile
+    replayStage1:
+      - Unity -batchmode -quit -projectPath . -executeMethod AutoQAFixture.Editor.OfficialSampleFixtureValidation.RunReplayStage1Suite
+    macosBuild:
+      - Unity -batchmode -quit -projectPath . -executeMethod AutoQAFixture.Editor.OfficialSampleFixtureValidation.BuildMacOS
+    fixPrValidation:
+      - Unity -batchmode -quit -projectPath . -executeMethod AutoQAFixture.Editor.OfficialSampleFixtureValidation.RunFixPrValidation
+thresholds:
+  flowReachRate: 0.7
+  inputActionDiscoveryRate: 0.9
+  knownCrashReproductionRate: 0.0
+  falsePositiveRateMax: 0.1
+  fixPrCreationRate: 0.5
+determinism:
+  randomSeed: 20260626
+  fixedDeltaTime: 0.02
+  scene: Main
+  replayStage: 1
+goals:
+  - id: start_run
+    intentCoverage:
+      - UIInteraction
+    successSignal: qastle.fixture.endless_runner.start_ready
+    expectedSecondsMax: 10
+  - id: switch_lane
+    intentCoverage:
+      - AxisMovement
+    successSignal: qastle.fixture.endless_runner.lane_switch_ready
+    expectedSecondsMax: 8
+  - id: jump_obstacle
+    intentCoverage:
+      - DiscreteAction
+    successSignal: qastle.fixture.endless_runner.jump_ready
+    expectedSecondsMax: 8
+  - id: slide_obstacle
+    intentCoverage:
+      - DiscreteAction
+    successSignal: qastle.fixture.endless_runner.slide_ready
+    expectedSecondsMax: 8
+artifacts:
+  outputRoot: artifacts/autoqa
+  requiredKinds:
+    - manifest
+    - log_bundle
+    - screenshot
+    - video
+    - replay_package
+    - validation_log
+  stage1ManifestFields:
+    - fixture_id
+    - tenant_id
+    - session_id
+    - git_commit
+    - packages_lock_hash
+    - unity_version
+    - platform
+    - intent_stream
+    - input_stream
+    - screenshot_timeline
+    - video
+    - anomaly_signal
+    - validation_result
